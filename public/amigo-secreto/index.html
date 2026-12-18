@@ -91,7 +91,12 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius
 </style>
 <main>
   <section class="card" id="c-acao">
-    <div id="loading"><h2>Abrindo o velório…</h2><p class="vazio" id="loading-t">Buscando quem já chegou.</p></div>
+    <div id="loading"><h2>Abrindo o velório…</h2><p class="vazio" id="loading-t">Buscando quem já chegou.</p>
+      <div id="travou" hidden>
+        <p class="aviso">Se continuar parado, tenta uma destas:<br>• abrir numa aba normal (fora da aba anônima/privada);<br>• trocar o Wi-Fi pelos dados móveis (ou o contrário);<br>• desligar bloqueador de anúncios ou VPN;<br>• abrir pelo Chrome.</p>
+        <button class="btn" id="b-tentar" type="button">Tentar de novo</button>
+      </div>
+    </div>
 
     <div id="sem-link" hidden>
       <h2>Cadê o link?</h2>
@@ -190,6 +195,13 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius
 </div>
 
 <script>
+// Se o navegador não conseguir rodar o jogo, avisa em vez de ficar em "Abrindo o velório…".
+window.addEventListener('error', function () {
+  var t = document.getElementById('loading-t'), v = document.getElementById('travou');
+  if (t && !document.getElementById('loading').hidden) { t.textContent = 'Este navegador não conseguiu abrir o jogo. Tenta atualizar o celular ou abrir pelo Chrome.'; if (v) v.hidden = false; }
+});
+</script>
+<script>
 {
 // Valores públicos: a chave publicável só alcança as funções as_* do amigo secreto.
 const SUPABASE_URL = 'https://ivqffibraowwtktzjchl.supabase.co';
@@ -218,11 +230,16 @@ const ERROS = {
 };
 async function rpc(fn, args) {
   let r;
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const limite = setTimeout(() => ctl && ctl.abort(), 15000);
   try {
     r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
       method: 'POST', headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args),
+      signal: ctl ? ctl.signal : undefined,
     });
-  } catch (e) { throw new Error('Sem internet. Tenta de novo.'); }
+  } catch (e) {
+    throw new Error(e && e.name === 'AbortError' ? 'O servidor não respondeu a tempo.' : 'Não consegui falar com o servidor.');
+  } finally { clearTimeout(limite); }
   const t = await r.text();
   let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
   if (!r.ok) throw new Error(ERROS[d && d.message] || 'Deu ruim no servidor. Tenta de novo em instantes.');
@@ -320,14 +337,16 @@ async function carregar() {
     render();
     return true;
   } catch (e) {
-    if (!estado) $('loading-t').textContent = e.message;
+    if (!estado) { $('loading-t').textContent = e.message; $('travou').hidden = false; }
     return true;
   }
 }
+$('b-tentar').addEventListener('click', () => location.reload());
 
 if (!codigo) {
   $('loading').hidden = true; $('sem-link').hidden = false; $('status-t').textContent = 'Sem link';
 } else {
+  setTimeout(() => { if (!estado && !$('loading').hidden) { $('loading-t').textContent = 'Está demorando mais que o normal…'; $('travou').hidden = false; } }, 8000);
   carregar().then((ok) => {
     if (!ok) return;
     setInterval(() => { if (!document.hidden && !ocupado) carregar(); }, 8000);
