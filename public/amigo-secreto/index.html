@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 h1,h2{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0}
-button,input,select{font:inherit;font-size:16px}
+button,input,select,textarea{font:inherit;font-size:16px}textarea{resize:vertical}
 :focus-visible{outline:3px solid var(--halo);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -69,7 +69,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 40px;display:grid;grid-tem
 .card h2{font-size:clamp(26px,6vw,34px);margin-bottom:6px}
 .card>p,.card div>p.lead{margin:0 0 16px;color:var(--soft)}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .btn{display:inline-flex;justify-content:center;align-items:center;width:100%;min-height:52px;margin-top:16px;padding:10px 18px;border:0;border-radius:16px;background:var(--btn);color:var(--btnink);font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
@@ -81,6 +81,7 @@ input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;bor
 .res{margin-top:18px;padding:22px;border-radius:20px;background:var(--pig);color:#2a0a18;text-align:center;animation:surge .5s ease-out}
 .res small{font-weight:600}
 .res b{display:block;font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:clamp(34px,9vw,52px);line-height:1.1;margin:6px 0 12px;overflow-wrap:anywhere}
+.res p{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff4f7;text-align:left;overflow-wrap:anywhere;white-space:pre-line}.res p span{display:block;font-weight:800;font-size:14px}
 .res .btn{margin-top:4px;background:#2a0a18;color:#ffe4eb}
 @keyframes surge{from{transform:scale(.85);opacity:0}}
 .org{border:3px dashed var(--halo)}
@@ -106,6 +107,8 @@ input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;bor
         <input id="nome" maxlength="40" placeholder="Ex.: Tia Sônia" autocomplete="off" enterkeyhint="next">
         <label for="senha">Sua senha</label>
         <input id="senha" type="password" maxlength="60" placeholder="Pelo menos 4 caracteres" autocomplete="new-password" enterkeyhint="go">
+        <label for="desejo">O que você quer ganhar? <span class="vazio">(opcional)</span></label>
+        <textarea id="desejo" rows="3" maxlength="300" placeholder="Ex.: um livro de receitas, meias divertidas, um vinho tinto…"></textarea>
         <button class="btn" id="b-entrar">Entrar no jogo</button>
         <p class="msg" id="m-entrar" role="status"></p>
       </form>
@@ -125,6 +128,7 @@ input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;bor
       <div class="res" id="res" hidden>
         <small id="res-de"></small>
         <b id="alvo"></b>
+        <p id="res-desejo" hidden><span>Quer ganhar</span><span id="res-desejo-t" style="font-weight:400;font-size:16px"></span></p>
         <button class="btn" id="b-esconder" type="button">Esconder</button>
       </div>
     </div>
@@ -167,7 +171,7 @@ input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;bor
 <section class="como">
   <h2>Como funciona</h2>
   <ol>
-    <li>Cada pessoa abre o link, entra com nome e uma senha. Dá pra fazer no seu celular ou no de outra pessoa.</li>
+    <li>Cada pessoa abre o link, entra com nome, uma senha e, se quiser, o que gostaria de ganhar. Dá pra fazer no seu celular ou no de outra pessoa.</li>
     <li>Quando a família toda estiver na lista, o organizador faz o sorteio. Ninguém tira a si mesmo.</li>
     <li>Cada um abre o mesmo link, escolhe o próprio nome, digita a senha e vê quem tirou.</li>
   </ol>
@@ -207,6 +211,7 @@ const ERROS = {
   nome_invalido: 'Coloca seu nome (ou apelido), com pelo menos 2 letras.',
   nome_repetido: 'Já tem alguém com esse nome. Usa um apelido.',
   grupo_cheio: 'A lista está cheia.',
+  desejo_longo: 'O desejo pode ter até 300 caracteres.',
   organizador_invalido: 'Esse link de organizador não vale.',
   poucas_pessoas: 'Precisa de pelo menos 3 pessoas.',
   lista_mudou: 'Alguém entrou ou saiu agora mesmo. Tenta sortear de novo.',
@@ -332,14 +337,14 @@ if (!codigo) {
 // ---------- entrar ----------
 $('f-entrar').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const nome = $('nome').value.trim().replace(/\s+/g, ' '), pw = $('senha').value;
+  const nome = $('nome').value.trim().replace(/\s+/g, ' '), pw = $('senha').value, desejo = $('desejo').value.trim();
   if (nome.length < 2) return msg('m-entrar', ERROS.nome_invalido, 1);
   if (pw.length < 4) return msg('m-entrar', 'A senha precisa de pelo menos 4 caracteres.', 1);
   if ((estado?.pessoas || []).some((p) => norm(p.nome) === norm(nome))) return msg('m-entrar', ERROS.nome_repetido, 1);
   $('b-entrar').disabled = true; msg('m-entrar', 'Preparando seu lugar no velório…');
   try {
     const k = await criarChaves(pw);
-    const id = await rpc('as_entrar', { p_codigo: codigo, p_nome: nome, ...k });
+    const id = await rpc('as_entrar', { p_codigo: codigo, p_nome: nome, p_desejo: desejo || null, ...k });
     guardar('as-eu-' + codigo, id);
     $('f-entrar').reset();
     msg('m-entrar', `Pronto, ${nome}! Guarda a senha e espera o sorteio.`);
@@ -370,11 +375,14 @@ $('f-ver').addEventListener('submit', async (e) => {
     $('senha2').value = '';
     $('res-de').textContent = `${p.nome}, você tirou`;
     $('alvo').textContent = alvo;
+    const quer = ((estado?.pessoas || []).find((x) => x.nome === alvo) || {}).desejo;
+    $('res-desejo').hidden = !quer;
+    $('res-desejo-t').textContent = quer || '';
     $('res').hidden = false; msg('m-ver', '');
   } catch (err) { msg('m-ver', err.message, 1); }
   $('b-ver').disabled = false;
 });
-$('b-esconder').addEventListener('click', () => { $('res').hidden = true; $('alvo').textContent = ''; msg('m-ver', 'Escondido. Pode passar o celular.'); });
+$('b-esconder').addEventListener('click', () => { $('res').hidden = true; $('alvo').textContent = ''; $('res-desejo-t').textContent = ''; msg('m-ver', 'Escondido. Pode passar o celular.'); });
 
 // ---------- organizador ----------
 const textoZap = () => `O porco morreu! 🐷 Amigo secreto da família: entra neste link, coloca seu nome e uma senha. Depois do sorteio, é no mesmo link que você descobre quem tirou.\n${linkFamilia}`;
