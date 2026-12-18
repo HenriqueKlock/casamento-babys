@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc4d3">
+<title>O Porco Morreu · Amigo Secreto</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='55' r='40' fill='%23ff9fba'/%3E%3Cellipse cx='50' cy='65' rx='17' ry='12' fill='%23ec7398'/%3E%3Cellipse cx='50' cy='12' rx='24' ry='6' fill='none' stroke='%23ffd23f' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffc4d3;--ink:#2a0a18;--soft:#6b2a43;--card:#fff4f7;--line:#f3a3b9;--pig:#ff9fba;--pigd:#ec7398;--halo:#ffd23f;--btn:#2a0a18;--btnink:#ffe4eb;--bad:#b0123f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#250a1b;--ink:#ffe4eb;--soft:#e7a9bd;--card:#3a1029;--line:#5c1d42;--btn:#ffd23f;--btnink:#250a1b;--bad:#ff7a9a;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--halo);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{max-width:1100px;margin:0 auto;padding:24px 16px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center;text-align:center}
+.pig{width:min(64vw,300px);height:auto;animation:flutua 4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-10px) rotate(-2deg)}}
+.hero h1{font-size:clamp(40px,10vw,64px)}
+.hero p{margin:4px 0 0;max-width:34em;color:var(--soft);font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 14px;border-radius:99px;background:var(--card);font-weight:600;font-size:14px}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--pigd)}
+.pill.ok i{background:var(--halo)}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);text-align:left;justify-items:start;align-items:center;padding-top:40px}.pig{justify-self:center}}
+</style>
+<header class="hero">
+  <svg class="pig" viewBox="0 0 300 280" role="img" aria-label="Porquinho anjo com auréola e olhos em X">
+    <ellipse cx="62" cy="150" rx="52" ry="30" transform="rotate(-25 62 150)" fill="#fff" opacity=".92"/>
+    <ellipse cx="238" cy="150" rx="52" ry="30" transform="rotate(25 238 150)" fill="#fff" opacity=".92"/>
+    <ellipse cx="150" cy="34" rx="58" ry="14" fill="none" stroke="#ffd23f" stroke-width="10"/>
+    <path d="M78 92 L70 30 L122 64 Z" fill="#ec7398"/>
+    <path d="M222 92 L230 30 L178 64 Z" fill="#ec7398"/>
+    <circle cx="150" cy="150" r="88" fill="#ff9fba"/>
+    <circle cx="96" cy="176" r="16" fill="#ec7398" opacity=".45"/>
+    <circle cx="204" cy="176" r="16" fill="#ec7398" opacity=".45"/>
+    <g stroke="#2a0a18" stroke-width="8" stroke-linecap="round">
+      <path d="M100 116 L124 140 M124 116 L100 140"/>
+      <path d="M176 116 L200 140 M200 116 L176 140"/>
+    </g>
+    <ellipse cx="150" cy="182" rx="38" ry="26" fill="#ec7398"/>
+    <ellipse cx="136" cy="182" rx="7" ry="10" fill="#2a0a18"/>
+    <ellipse cx="164" cy="182" rx="7" ry="10" fill="#2a0a18"/>
+    <path d="M128 220 Q150 214 172 220" fill="none" stroke="#2a0a18" stroke-width="5" stroke-linecap="round"/>
+    <path d="M160 219 q4 22 14 20 q8 -2 4 -22 z" fill="#ff5a7e"/>
+  </svg>
+  <div>
+    <h1>O Porco Morreu</h1>
+    <p id="sub">Amigo secreto da família. Entra com seu nome e uma senha, espera todo mundo chegar e o sorteio rolar. Depois, só você descobre quem tirou.</p>
+    <span class="pill" id="status"><i></i><span id="status-t">Chamando a família…</span></span>
+  </div>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:820px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--card);border-radius:24px;padding:22px}
+.card h2{font-size:clamp(26px,6vw,34px);margin-bottom:6px}
+.card>p,.card div>p.lead{margin:0 0 16px;color:var(--soft)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;min-height:52px;margin-top:16px;padding:10px 18px;border:0;border-radius:16px;background:var(--btn);color:var(--btnink);font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.msg{min-height:1.5em;margin:10px 0 0;font-weight:600}
+.msg.bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:8px 14px;border-radius:99px;background:var(--bg);font-weight:600}
+.vazio{color:var(--soft)}
+.res{margin-top:18px;padding:22px;border-radius:20px;background:var(--pig);color:#2a0a18;text-align:center;animation:surge .5s ease-out}
+.res small{font-weight:600}
+.res b{display:block;font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:clamp(34px,9vw,52px);line-height:1.1;margin:6px 0 12px;overflow-wrap:anywhere}
+.res .btn{margin-top:4px;background:#2a0a18;color:#ffe4eb}
+@keyframes surge{from{transform:scale(.85);opacity:0}}
+.org{border:3px dashed var(--halo)}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row .btn{flex:1 1 180px;margin-top:8px}
+.aviso{background:var(--bg);border-radius:16px;padding:14px;margin:0}#org-sort .aviso{margin-top:16px}
+.eu{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--bg);font-weight:600}
+</style>
+<main>
+  <section class="card" id="c-acao">
+    <div id="loading"><h2>Abrindo o velório…</h2><p class="vazio" id="loading-t">Buscando quem já chegou.</p></div>
+
+    <div id="sem-link" hidden>
+      <h2>Cadê o link?</h2>
+      <p class="aviso" id="sem-link-t">Abra pelo link que você recebeu no grupo da família.</p>
+    </div>
+
+    <div id="inscricao" hidden>
+      <h2>Chegou pro velório?</h2>
+      <p class="lead">Coloca seu nome e inventa uma senha. É com ela que você vai ver quem tirou, então não esquece.</p>
+      <p class="eu" id="eu" hidden></p>
+      <form id="f-entrar" autocomplete="off" novalidate>
+        <label for="nome">Seu nome</label>
+        <input id="nome" maxlength="40" placeholder="Ex.: Tia Sônia" autocomplete="off" enterkeyhint="next">
+        <label for="senha">Sua senha</label>
+        <input id="senha" type="password" maxlength="60" placeholder="Pelo menos 4 caracteres" autocomplete="new-password" enterkeyhint="go">
+        <button class="btn" id="b-entrar">Entrar no jogo</button>
+        <p class="msg" id="m-entrar" role="status"></p>
+      </form>
+    </div>
+
+    <div id="revelar" hidden>
+      <h2>Quem você tirou?</h2>
+      <p class="lead">Escolhe seu nome, digita sua senha e o porco conta baixinho.</p>
+      <form id="f-ver" autocomplete="off" novalidate>
+        <label for="quem">Quem é você</label>
+        <select id="quem"></select>
+        <label for="senha2">Sua senha</label>
+        <input id="senha2" type="password" maxlength="60" autocomplete="current-password" enterkeyhint="go">
+        <button class="btn" id="b-ver">Ver quem eu peguei</button>
+        <p class="msg" id="m-ver" role="status"></p>
+      </form>
+      <div class="res" id="res" hidden>
+        <small id="res-de"></small>
+        <b id="alvo"></b>
+        <button class="btn" id="b-esconder" type="button">Esconder</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="c-lista" hidden>
+    <h2>No velório: <span id="n">0</span></h2>
+    <p id="lista-sub">Quem já entrou no jogo.</p>
+    <ul class="chips" id="lista"></ul>
+  </section>
+
+  <section class="card org" id="c-org" hidden>
+    <h2>Organizador</h2>
+    <p>Só você vê este quadro, neste celular.</p>
+    <div class="row">
+      <button class="btn alt" id="b-copiar" type="button">Copiar link da família</button>
+      <a class="btn alt" id="b-zap" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+    </div>
+    <div id="org-insc">
+      <button class="btn" id="b-sortear" type="button" disabled>Sortear</button>
+      <p class="msg" id="m-sortear" role="status"></p>
+      <label for="remover">Remover alguém (nome errado ou senha esquecida)</label>
+      <select id="remover"></select>
+      <div class="row"><button class="btn alt" id="b-remover" type="button">Remover</button></div>
+    </div>
+    <div id="org-sort" hidden>
+      <p class="aviso">Sorteio feito. Se alguém esqueceu a senha: reabra, remova a pessoa, ela entra de novo e você sorteia outra vez.</p>
+      <div class="row"><button class="btn alt" id="b-reabrir" type="button">Reabrir inscrições</button></div>
+    </div>
+    <p class="msg" id="m-org" role="status"></p>
+  </section>
+</main>
+
+<style>
+.como{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+.como ol{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px;max-width:44em}
+.como h2{font-size:26px}
+.como p{color:var(--soft);max-width:44em}
+</style>
+<section class="como">
+  <h2>Como funciona</h2>
+  <ol>
+    <li>Cada pessoa abre o link, entra com nome e uma senha. Dá pra fazer no seu celular ou no de outra pessoa.</li>
+    <li>Quando a família toda estiver na lista, o organizador faz o sorteio. Ninguém tira a si mesmo.</li>
+    <li>Cada um abre o mesmo link, escolhe o próprio nome, digita a senha e vê quem tirou.</li>
+  </ol>
+  <p>A senha não fica guardada em lugar nenhum: o resultado de cada pessoa é trancado com a senha dela, então nem o organizador consegue espiar. Esqueceu a senha? Fala com o organizador.</p>
+</section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgb(20 4 12/.6);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg>div{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;max-width:420px;width:100%}
+.dlg h2{font-size:28px;margin-bottom:8px}
+.dlg .row .btn{margin-top:16px}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <div><h2 id="dlg-t"></h2><p id="dlg-p"></p>
+  <div class="row"><button class="btn alt" id="dlg-nao" type="button">Cancelar</button><button class="btn" id="dlg-sim" type="button">Confirmar</button></div></div>
+</div>
+
+<script>
+{
+// Valores públicos: a chave publicável só alcança as funções as_* do amigo secreto.
+const SUPABASE_URL = 'https://ivqffibraowwtktzjchl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-bLXObdxMYTB5WS3HJEUpg_kpMxyZ8Y';
+
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = (buf) => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
+const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const ler = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+const ERROS = {
+  grupo_invalido: 'Esse link não é de nenhum amigo secreto.',
+  sorteio_feito: 'O sorteio já foi feito. Peça ao organizador para reabrir.',
+  nome_invalido: 'Coloca seu nome (ou apelido), com pelo menos 2 letras.',
+  nome_repetido: 'Já tem alguém com esse nome. Usa um apelido.',
+  grupo_cheio: 'A lista está cheia.',
+  organizador_invalido: 'Esse link de organizador não vale.',
+  poucas_pessoas: 'Precisa de pelo menos 3 pessoas.',
+  lista_mudou: 'Alguém entrou ou saiu agora mesmo. Tenta sortear de novo.',
+};
+async function rpc(fn, args) {
+  let r;
+  try {
+    r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST', headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args),
+    });
+  } catch (e) { throw new Error('Sem internet. Tenta de novo.'); }
+  const t = await r.text();
+  let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) throw new Error(ERROS[d && d.message] || 'Deu ruim no servidor. Tenta de novo em instantes.');
+  return d;
+}
+
+// ---------- link ----------
+const q = new URLSearchParams(location.search);
+const codigo = (q.get('g') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+if (q.get('org') && codigo) { guardar('as-org-' + codigo, q.get('org')); q.delete('org'); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); }
+let org = codigo ? ler('as-org-' + codigo) : null;
+const linkFamilia = location.origin + location.pathname + '?g=' + codigo;
+
+// ---------- cripto ----------
+async function chaveSenha(pw, salt) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function criarChaves(pw) {
+  const kp = await crypto.subtle.generateKey({ ...RSA, modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']);
+  const pub = await crypto.subtle.exportKey('spki', kp.publicKey);
+  const priv = await crypto.subtle.exportKey('pkcs8', kp.privateKey);
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const k = await chaveSenha(pw, salt);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, priv);
+  return { p_chave_publica: b64(pub), p_chave_privada: b64(ct), p_sal: b64(salt), p_iv: b64(iv) };
+}
+async function trancarPara(pub, texto) {
+  const k = await crypto.subtle.importKey('spki', unb64(pub), RSA, false, ['encrypt']);
+  return b64(await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, k, enc.encode(texto)));
+}
+
+// ---------- tela ----------
+let estado = null, ocupado = false;
+function msg(id, t, bad) { const e = $(id); e.textContent = t; e.classList.toggle('bad', !!bad); }
+function confirmar(titulo, texto, sim) {
+  return new Promise((r) => {
+    $('dlg-t').textContent = titulo; $('dlg-p').textContent = texto; $('dlg-sim').textContent = sim || 'Confirmar';
+    $('dlg').hidden = false; $('dlg-nao').focus();
+    const fim = (v) => { $('dlg').hidden = true; $('dlg-sim').onclick = $('dlg-nao').onclick = null; r(v); };
+    $('dlg-sim').onclick = () => fim(true); $('dlg-nao').onclick = () => fim(false);
+  });
+}
+function opcoes(sel, lista, vazio, preferido) {
+  const chave = lista.map((p) => p.id + p.nome).join('|');
+  if (sel.dataset.k === chave) return;
+  const atual = sel.value || preferido || '';
+  sel.dataset.k = chave;
+  sel.innerHTML = `<option value="">${esc(vazio)}</option>` + lista.map((p) => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
+  if (lista.some((p) => p.id === atual)) sel.value = atual;
+}
+
+function render() {
+  if (!estado) return;
+  const pessoas = estado.pessoas || [];
+  const sorteado = estado.fase === 'sorteado';
+  $('loading').hidden = true;
+  $('c-lista').hidden = false;
+  $('inscricao').hidden = sorteado;
+  $('revelar').hidden = !sorteado;
+  $('n').textContent = pessoas.length;
+  $('lista-sub').textContent = sorteado ? 'Sorteio feito. Cada um já tem seu amigo secreto.' : 'Quem já entrou no jogo.';
+  $('lista').innerHTML = pessoas.length ? pessoas.map((p) => `<li>${esc(p.nome)}</li>`).join('') : '<li class="vazio">Ninguém ainda. Seja o primeiro.</li>';
+  $('status').classList.toggle('ok', sorteado);
+  $('status-t').textContent = sorteado ? 'Sorteio feito: hora de descobrir' : 'Inscrições abertas';
+  const meu = ler('as-eu-' + codigo);
+  const eu = pessoas.find((p) => p.id === meu);
+  $('eu').hidden = !eu;
+  if (eu) $('eu').textContent = `Neste celular, ${eu.nome} já entrou. Outra pessoa pode entrar abaixo.`;
+  opcoes($('quem'), pessoas, 'Escolha seu nome', meu);
+  if (org) {
+    $('c-org').hidden = false;
+    $('org-insc').hidden = sorteado;
+    $('org-sort').hidden = !sorteado;
+    opcoes($('remover'), pessoas, 'Escolha quem remover');
+    if (!ocupado) {
+      const pode = pessoas.length >= 3;
+      $('b-sortear').disabled = !pode;
+      $('b-sortear').textContent = pode ? `Sortear entre ${pessoas.length} pessoas` : 'Sortear';
+      msg('m-sortear', pode ? 'Só aperte quando a família toda estiver na lista.' : 'Precisa de pelo menos 3 pessoas.');
+    }
+  }
+}
+
+async function carregar() {
+  try {
+    const d = await rpc('as_estado', { p_codigo: codigo });
+    if (!d) { $('loading').hidden = true; $('sem-link').hidden = false; $('sem-link-t').textContent = 'Esse link não é de nenhum amigo secreto. Confere com quem te mandou.'; $('status-t').textContent = 'Link inválido'; return false; }
+    estado = d;
+    if (d.nome && d.nome !== document.body.dataset.nome) { document.body.dataset.nome = d.nome; document.title = 'O Porco Morreu · ' + d.nome; }
+    render();
+    return true;
+  } catch (e) {
+    if (!estado) $('loading-t').textContent = e.message;
+    return true;
+  }
+}
+
+if (!codigo) {
+  $('loading').hidden = true; $('sem-link').hidden = false; $('status-t').textContent = 'Sem link';
+} else {
+  carregar().then((ok) => {
+    if (!ok) return;
+    setInterval(() => { if (!document.hidden && !ocupado) carregar(); }, 8000);
+    addEventListener('focus', () => carregar());
+  });
+  if (org) rpc('as_organizar', { p_codigo: codigo, p_org: org }).catch((e) => {
+    if (e.message === ERROS.organizador_invalido) { guardar('as-org-' + codigo, null); org = null; $('c-org').hidden = true; }
+  });
+}
+
+// ---------- entrar ----------
+$('f-entrar').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nome = $('nome').value.trim().replace(/\s+/g, ' '), pw = $('senha').value;
+  if (nome.length < 2) return msg('m-entrar', ERROS.nome_invalido, 1);
+  if (pw.length < 4) return msg('m-entrar', 'A senha precisa de pelo menos 4 caracteres.', 1);
+  if ((estado?.pessoas || []).some((p) => norm(p.nome) === norm(nome))) return msg('m-entrar', ERROS.nome_repetido, 1);
+  $('b-entrar').disabled = true; msg('m-entrar', 'Preparando seu lugar no velório…');
+  try {
+    const k = await criarChaves(pw);
+    const id = await rpc('as_entrar', { p_codigo: codigo, p_nome: nome, ...k });
+    guardar('as-eu-' + codigo, id);
+    $('f-entrar').reset();
+    msg('m-entrar', `Pronto, ${nome}! Guarda a senha e espera o sorteio.`);
+    await carregar();
+  } catch (err) { msg('m-entrar', err.message, 1); }
+  $('b-entrar').disabled = false;
+});
+
+// ---------- ver ----------
+$('f-ver').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('res').hidden = true;
+  const p = (estado?.pessoas || []).find((x) => x.id === $('quem').value), pw = $('senha2').value;
+  if (!p) return msg('m-ver', 'Escolha seu nome na lista.', 1);
+  if (!pw) return msg('m-ver', 'Digite sua senha.', 1);
+  $('b-ver').disabled = true; msg('m-ver', 'Consultando o porco…');
+  try {
+    const d = await rpc('as_meu_resultado', { p_codigo: codigo, p_id: p.id });
+    if (!d) throw new Error('Não achei seu nome. Recarrega a página.');
+    let priv;
+    try {
+      const k = await chaveSenha(pw, unb64(d.sal));
+      const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(d.iv) }, k, unb64(d.chave_privada));
+      priv = await crypto.subtle.importKey('pkcs8', raw, RSA, false, ['decrypt']);
+    } catch (x) { throw new Error('Senha errada. O porco não te reconheceu.'); }
+    if (!d.cifrado) throw new Error('Seu papelzinho ainda não chegou. Tenta de novo em instantes.');
+    const alvo = dec.decode(await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, priv, unb64(d.cifrado)));
+    $('senha2').value = '';
+    $('res-de').textContent = `${p.nome}, você tirou`;
+    $('alvo').textContent = alvo;
+    $('res').hidden = false; msg('m-ver', '');
+  } catch (err) { msg('m-ver', err.message, 1); }
+  $('b-ver').disabled = false;
+});
+$('b-esconder').addEventListener('click', () => { $('res').hidden = true; $('alvo').textContent = ''; msg('m-ver', 'Escondido. Pode passar o celular.'); });
+
+// ---------- organizador ----------
+const textoZap = () => `O porco morreu! 🐷 Amigo secreto da família: entra neste link, coloca seu nome e uma senha. Depois do sorteio, é no mesmo link que você descobre quem tirou.\n${linkFamilia}`;
+$('b-zap').href = 'https://wa.me/?text=' + encodeURIComponent(textoZap());
+$('b-copiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(linkFamilia); msg('m-org', 'Link copiado: ' + linkFamilia); }
+  catch (e) { msg('m-org', 'Copie o link: ' + linkFamilia); }
+});
+
+$('b-sortear').addEventListener('click', async () => {
+  const n = (estado?.pessoas || []).length;
+  if (!await confirmar('Todo mundo chegou?', `O sorteio vai ser feito entre ${n} pessoas. Depois disso ninguém mais entra, a não ser que você reabra.`, 'Sortear')) return;
+  ocupado = true; $('b-sortear').disabled = true;
+  try {
+    const ps = await rpc('as_organizar', { p_codigo: codigo, p_org: org });
+    if (ps.length < 3) throw new Error(ERROS.poucas_pessoas);
+    for (let i = ps.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [ps[i], ps[j]] = [ps[j], ps[i]]; }
+    const pares = [];
+    for (let i = 0; i < ps.length; i++) {
+      msg('m-sortear', `Enterrando os papeizinhos… ${i + 1}/${ps.length}`);
+      pares.push({ id: ps[i].id, cifrado: await trancarPara(ps[i].chave_publica, ps[(i + 1) % ps.length].nome) });
+    }
+    await rpc('as_sortear', { p_codigo: codigo, p_org: org, p_pares: pares });
+    msg('m-org', 'Sorteio feito! Avisa a família pra entrar no link e ver.');
+  } catch (err) { msg('m-sortear', err.message, 1); }
+  ocupado = false; await carregar();
+});
+
+$('b-remover').addEventListener('click', async () => {
+  const p = (estado?.pessoas || []).find((x) => x.id === $('remover').value);
+  if (!p) return msg('m-org', 'Escolha quem remover.', 1);
+  if (!await confirmar('Remover?', `${p.nome} sai da lista e pode entrar de novo com outra senha.`, 'Remover')) return;
+  try { await rpc('as_remover', { p_codigo: codigo, p_org: org, p_id: p.id }); msg('m-org', `${p.nome} foi removido.`); await carregar(); }
+  catch (err) { msg('m-org', err.message, 1); }
+});
+
+$('b-reabrir').addEventListener('click', async () => {
+  if (!await confirmar('Reabrir inscrições?', 'O sorteio atual deixa de valer. Depois de ajustar a lista, é preciso sortear de novo.', 'Reabrir')) return;
+  try { await rpc('as_reabrir', { p_codigo: codigo, p_org: org }); msg('m-org', 'Inscrições reabertas.'); await carregar(); }
+  catch (err) { msg('m-org', err.message, 1); }
+});
+}
+</script>
+</body>
+</html>

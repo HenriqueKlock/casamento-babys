@@ -32,6 +32,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: base + 'index.html',
+        // o amigo secreto (/amigo-secreto/) é outra página: nunca cair no app do casamento
+        navigateFallbackDenylist: [/\/amigo-secreto\/?/],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
