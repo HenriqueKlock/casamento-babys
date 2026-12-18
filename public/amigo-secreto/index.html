@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;font-size:16px}textarea{resize:vertica
   </svg>
   <div>
     <h1>O Porco Morreu</h1>
-    <p id="sub">Amigo secreto da família. Entra com seu nome e uma senha, espera todo mundo chegar e o sorteio rolar. Depois, só você descobre quem tirou.</p>
+    <p id="sub">Amigo secreto da família. O amigo é secreto, mas não é segredo pra ninguém que o porco morreu! Entra com seu nome e senha e venha para o velório mais aguardado do ano. Depois que todos entrarem, o sorteio acontecerá e seu amigo porco será revelado.</p>
     <span class="pill" id="status"><i></i><span id="status-t">Chamando a família…</span></span>
   </div>
 </header>
@@ -142,7 +142,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius
 
   <section class="card org" id="c-org" hidden>
     <h2>Organizador</h2>
-    <p>Só você vê este quadro, neste celular.</p>
+    <p>Este quadro só aparece no seu link de organizador. <a href="" id="ver-familia">Ver como a família vê</a></p>
     <div class="row">
       <button class="btn alt" id="b-copiar" type="button">Copiar link da família</button>
       <a class="btn alt" id="b-zap" target="_blank" rel="noopener">Mandar no WhatsApp</a>
@@ -232,9 +232,13 @@ async function rpc(fn, args) {
 // ---------- link ----------
 const q = new URLSearchParams(location.search);
 const codigo = (q.get('g') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-if (q.get('org') && codigo) { guardar('as-org-' + codigo, q.get('org')); q.delete('org'); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); }
-let org = codigo ? ler('as-org-' + codigo) : null;
+// O link do organizador traz a chave: o aparelho guarda, tira do endereço e marca #organizador.
+// O quadro do organizador só aparece com #organizador; o link da família mostra o que a família vê.
+if (q.get('org') && codigo) { guardar('as-org-' + codigo, q.get('org')); q.delete('org'); history.replaceState(null, '', location.pathname + '?' + q.toString() + '#organizador'); }
+let org = codigo && location.hash === '#organizador' ? ler('as-org-' + codigo) : null;
+addEventListener('hashchange', () => location.reload());
 const linkFamilia = location.origin + location.pathname + '?g=' + codigo;
+$('ver-familia').href = linkFamilia;
 
 // ---------- cripto ----------
 async function chaveSenha(pw, salt) {
